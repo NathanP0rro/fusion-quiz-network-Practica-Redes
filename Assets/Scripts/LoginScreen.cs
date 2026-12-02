@@ -1,7 +1,12 @@
+using RoomLogic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Pantalla de registro e inicio de sesion. Al entrar, fija el nombre del jugador
+/// con el usuario de la cuenta y deja ver el menu principal.
+/// </summary>
 public class LoginScreen : MonoBehaviour
 {
     [SerializeField] private TMP_InputField usernameInput;
@@ -9,13 +14,11 @@ public class LoginScreen : MonoBehaviour
     [SerializeField] private Button loginButton;
     [SerializeField] private Button registerButton;
     [SerializeField] private TMP_Text statusText;
-    [SerializeField] private StatsView statsView;
 
     [Tooltip("Campo de nombre de jugador del menu principal (se rellena con el usuario).")]
     [SerializeField] private TMP_InputField menuPlayerNameInput;
 
-    private const int MinUsernameLength = 3;
-    private const int MaxUsernameLength = 16;
+    [SerializeField] private StatsView statsView;
 
     private void Start()
     {
@@ -29,15 +32,17 @@ public class LoginScreen : MonoBehaviour
         string username = usernameInput.text.Trim();
         string password = passwordInput.text;
 
-        if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
-        {
-            statusText.text = UiText.Get("Login_Error_Empty");
-            return;
-        }
+        // Al registrarse se validan todas las reglas; al iniciar sesion solo que no este vacio
+        // (la contrasena ya existe y la comprueba el servidor).
+        AccountError inputError = register
+            ? AccountLogic.ValidateInput(username, password)
+            : (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)
+                ? AccountError.EmptyFields
+                : AccountError.None);
 
-        if (username.Length < MinUsernameLength || username.Length > MaxUsernameLength)
+        if (inputError != AccountError.None)
         {
-            statusText.text = UiText.Get("Login_Error_Username");
+            ShowError(inputError);
             return;
         }
 
@@ -52,11 +57,42 @@ public class LoginScreen : MonoBehaviour
 
         if (!response.Ok)
         {
-            statusText.text = UiText.Get("Login_Error_Generic");
+            ShowError(AccountLogic.ClassifyServerError(response.Message));
             return;
         }
 
         OnSignedIn(username);
+    }
+    /// <summary>Cierra la sesion y vuelve a mostrar la pantalla de login.</summary>
+    public void Logout()
+    {
+        AccountService.SignOut();
+
+        if (FusionConnector.Instance != null)
+        {
+            FusionConnector.Instance.LocalPlayerName = string.Empty;
+        }
+
+        if (menuPlayerNameInput != null)
+        {
+            menuPlayerNameInput.text = string.Empty;
+            menuPlayerNameInput.interactable = true;
+        }
+
+        usernameInput.text = string.Empty;
+        passwordInput.text = string.Empty;
+        statusText.text = string.Empty;
+
+        if (statsView != null)
+        {
+            statsView.Refresh();
+        }
+
+        gameObject.SetActive(true);
+    }
+    private void ShowError(AccountError error)
+    {
+        statusText.text = UiText.Get(AccountLogic.ErrorKey(error));
     }
 
     private void OnSignedIn(string username)
@@ -73,10 +109,13 @@ public class LoginScreen : MonoBehaviour
         }
 
         passwordInput.text = string.Empty;
+        statusText.text = string.Empty;
+
         if (statsView != null)
         {
             statsView.Refresh();
         }
+
         gameObject.SetActive(false);
     }
 

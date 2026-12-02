@@ -184,6 +184,23 @@ MonoBehaviour:
     m_Localized: "Partidas: {0} | Victorias: {1} | Mejor puntuaci\xF3n: {2}"
     m_Metadata:
       m_Items: []
+  - m_Id: 8901934293823488
+    m_Localized: "Usa solo letras y n\xFAmeros o los s\xEDmbolos . - _ @ en el usuario."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902151474884608
+    m_Localized: "La contrase\xF1a debe tener de 8 a 30 caracteres: may\xFAsculas
+      y min\xFAsculas + un n\xFAmero + un s\xEDmbolo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902327971196928
+    m_Localized: "Usuario o contrase\xF1a incorrectos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902403602886656
+    m_Localized: Ese usuario ya existe. Elige otro.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

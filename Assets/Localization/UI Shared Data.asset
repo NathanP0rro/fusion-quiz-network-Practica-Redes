@@ -179,6 +179,22 @@ MonoBehaviour:
     m_Key: Stats_Summary
     m_Metadata:
       m_Items: []
+  - m_Id: 8901934293823488
+    m_Key: Login_Error_UsernameChars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902151474884608
+    m_Key: Login_Error_WeakPassword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902327971196928
+    m_Key: Login_Error_Wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902403602886656
+    m_Key: Login_Error_Taken
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

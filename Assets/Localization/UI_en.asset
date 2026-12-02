@@ -185,6 +185,23 @@ MonoBehaviour:
     m_Localized: 'Games: {0} | Wins: {1} | Best score: {2}'
     m_Metadata:
       m_Items: []
+  - m_Id: 8901934293823488
+    m_Localized: "Use only letters and numbers or the symbols . - _ @ in the username.\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902151474884608
+    m_Localized: 'The password must have 8 to 30 characters: uppercase and lowercase
+      letters + a number + a symbol.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902327971196928
+    m_Localized: Wrong username or password.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8902403602886656
+    m_Localized: That username is already taken. Choose another one.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
