@@ -136,6 +136,54 @@ MonoBehaviour:
     m_Localized: "\xA13\xBA!"
     m_Metadata:
       m_Items: []
+  - m_Id: 8875159924879360
+    m_Localized: Cuenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875213553250304
+    m_Localized: "Contrase\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875268238585856
+    m_Localized: "Iniciar sesi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875302984200192
+    m_Localized: Registrarse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875469456125952
+    m_Localized: Espera un momento...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875546954280960
+    m_Localized: "\xA1Bienvenido {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876026593914880
+    m_Localized: "Cuenta creada. \xA1Bienvenido {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876110895230976
+    m_Localized: "Escribe un usuario y una contrase\xF1a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876248602619904
+    m_Localized: El usuario debe tener entre 3 y 16 caracteres.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876309264838656
+    m_Localized: "Algo ha salido mal. Revisa los datos e int\xE9ntalo de nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8877588905046016
+    m_Localized: Usuario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8893614669541376
+    m_Localized: "Partidas: {0} | Victorias: {1} | Mejor puntuaci\xF3n: {2}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

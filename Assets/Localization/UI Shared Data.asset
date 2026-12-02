@@ -131,6 +131,54 @@ MonoBehaviour:
     m_Key: 3rd_Position
     m_Metadata:
       m_Items: []
+  - m_Id: 8875159924879360
+    m_Key: Login_Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875213553250304
+    m_Key: Login_Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875268238585856
+    m_Key: Btn_Login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875302984200192
+    m_Key: Btn_Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875469456125952
+    m_Key: Login_Working
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8875546954280960
+    m_Key: Login_Ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876026593914880
+    m_Key: Login_Register_Ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876110895230976
+    m_Key: Login_Error_Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876248602619904
+    m_Key: Login_Error_Username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8876309264838656
+    m_Key: Login_Error_Generic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8877588905046016
+    m_Key: Login_Username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8893614669541376
+    m_Key: Stats_Summary
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

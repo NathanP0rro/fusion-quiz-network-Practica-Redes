@@ -40,43 +40,21 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
     [Networked, OnChangedRender(nameof(OnTriviaGameStateChanged))]
     public TriviaGameState GameState { get; set; } = TriviaGameState.Intro;
 
-
-    /// <summary>
-    /// A randomized array of each question index.
-    /// </summary>
     [Networked, Capacity(50)]
     public NetworkArray<int> randomizedQuestionList => default;
 
     #endregion
 
     #region UI ELEMENETS
-
-    /// <summary>
-    /// Question, answer, and answer highlights
-    /// </summary>
     public TextMeshProUGUI question;
     public TextMeshProUGUI[] answers;
     public Image[] answerHighlights;
-
-    /// <summary>
-    /// The visual used to display the game
-    /// </summary>
     public Image timerVisual;
-
     [Tooltip("Gradient used to color the timer based on percentage.")]
     public Gradient timerVisualGradient;
-
-    /// <summary>
-    /// Displays which questions out of 10 we are on.
-    /// </summary>
     public TextMeshProUGUI questionIndicatorText;
-
     [Tooltip("Text that shows the current round number.")]
     public TextMeshProUGUI roundText;
-
-    /// <summary>
-    /// Text message shown when the game changes state.
-    /// </summary>
     public TextMeshProUGUI triviaMessage;
 
     [Tooltip("Button displayed to leave the game after a round ends.")]
@@ -117,16 +95,13 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
 
     [SerializeField, Tooltip("AudioSource played when the local player selects an answer.")]
     private AudioSource _errorSFX;
+
+    private bool _skipStatsThisGame;
+    private int _lastRecordedRound = -1;
+
+ 
     #endregion
-
-    /// <summary>
-    /// Has a trivia manager been made; set to true on spawn and false on despawn
-    /// </summary>
     public static bool TriviaManagerPresent { get; private set; } = false;
-
-    /// <summary>
-    /// The different states of the trivia game.  Made as a byte since there are not that many.
-    /// </summary>
     public enum TriviaGameState : byte
     {
         Intro = 0,
@@ -138,6 +113,7 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
 
     public override void Spawned()
     {
+        _skipStatsThisGame = GameState == TriviaGameState.GameOver;
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChangedRefreshQuestion;
         RefreshQuestionCounter();
         UpdateRoundText();
@@ -195,11 +171,6 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChangedRefreshQuestion;
         TriviaManagerPresent = false;
     }
-
-    /// <summary>
-    /// Note, was a bit confused because only the shared mode master client seems to run this.
-    /// Game worked fine, but unsure if every client should be running this in their simulation or not.
-    /// </summary>
     public override void FixedUpdateNetwork()
     {
         // When the timer expires...
@@ -243,7 +214,7 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
             return;
         }
 
-        // We check to see if every player has chosen answer, and if so, go to the show answer state.
+ 
         if (GameState == TriviaGameState.ShowQuestion)
         {
             int totalAnswers = 0;
@@ -263,9 +234,6 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         }
     }
 
-    /// <summary>
-    /// Called when a player picks an answer.
-    /// </summary>
     /// <param name="index"></param>
     public void PickAnswer(int index)
     {
@@ -301,9 +269,7 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         }
     }
 
-    /// <summary>
-    /// Update function that updates the timer visual.
-    /// </summary>
+   
     public void Update()
     {
         // Updates the timer visual
@@ -325,6 +291,7 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         // If showin an answer, we show which players got the question correct and increase their score.
         if (GameState == TriviaGameState.Intro || GameState == TriviaGameState.NewRound)
         {
+            _skipStatsThisGame = false;
             // At the start of a new round, the points of the last round are added to the total.
             if (GameState == TriviaGameState.NewRound)
             {
@@ -367,7 +334,16 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         leaveGameBtn.SetActive(GameState == TriviaGameState.GameOver);
         startNewGameBtn.SetActive(GameState == TriviaGameState.GameOver && Runner.IsSharedModeMasterClient == true);
     }
+    private async void RecordLocalStats(int finalScore, bool won)
+    {
+        if (!AccountService.IsSignedIn)
+        {
+            return;
+        }
 
+        PlayerStats stats = await PlayerStatsService.RecordGameAsync(finalScore, won);
+        Debug.Log($"Stats saved: games={stats.gamesPlayed} wins={stats.wins} best={stats.bestScore}");
+    }
     private void OnGameStateGameOver()
     {
         // Hides the question elements and then shows the game elements / final score / winner elements
@@ -396,7 +372,12 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         {
             SetTriviaMessage("Winner_Message", winners[0].PlayerName.Value.ToString());
         }
-
+        if (!_skipStatsThisGame && _lastRecordedRound != Round)
+        {
+            _lastRecordedRound = Round;
+            bool won = winners.Count > 0 && winners[0] == TriviaPlayer.LocalPlayer;
+            RecordLocalStats(TriviaPlayer.LocalPlayer.Score, won);
+        }
         // Sets the player expression based on who won.
         if (winners.Contains(TriviaPlayer.LocalPlayer))
         {
