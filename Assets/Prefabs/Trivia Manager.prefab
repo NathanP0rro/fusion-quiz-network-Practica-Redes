@@ -3792,7 +3792,7 @@ MonoBehaviour:
   leaveGameBtn: {fileID: 5332107569488713869}
   startNewGameBtn: {fileID: 3960702955556892101}
   endGameObject: {fileID: 7394377764092716540}
-  maxQuestions: 10
+  maxQuestions: 2
   questionLength: 30
   pointsPerQuestions: 100
   timeBonus: 100
